@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "u3000py"
+version = "0.1.0"
+description = "Reverse-engineered Python client for the Thinkware U3000 dashcam's local WiFi control protocol"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "turretsec" },
+]
+dependencies = ["pydantic>=2"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Multimedia :: Video :: Capture",
+]
+
+[project.urls]
+Repository = "https://github.com/turretsec/u3000py"
+"Protocol reference" = "https://github.com/turretsec/u3000py/blob/main/docs/protocol-reference.md"
+
+[project.optional-dependencies]
+cli = ["click>=8"]
+dev = ["pytest>=7", "click>=8"]
+
+[project.scripts]
+u3000py = "u3000py.cli:cli"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "hardware: requires a real connected camera, skipped by default",
+]
+addopts = "-m 'not hardware'"
