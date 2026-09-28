@@ -92,9 +92,9 @@ A standalone smoke-test script for the CLI itself lives in `scripts/smoke_test_c
 
 This protocol has no authentication. Three findings came out of this research, fully documented and disclosed in a separate repository: [`disclosure-thinkware-u3000`](https://github.com/turretsec/disclosure-thinkware-u3000).
 
-1. **Unauthenticated arbitrary file write** via `PUT_FILE`, confirmed by writing into the camera's real `/tmp` directory. Deliberately not exposed by this library (see [What's deliberately not here](#whats-deliberately-not-here) above).
-2. **Unauthenticated arbitrary file read** via `LS`/`GET_FILE`, no path restriction at all. This library's `download()` method demonstrates the primitive directly, e.g. `cam.download("/tmp/wpa_supplicant.conf")` reads the device's live WiFi configuration file.
-3. **Plaintext WiFi credential disclosure** via `GET_STATUS "wifi_info"`. This library's `get_wifi_info()` demonstrates the primitive directly (with the password redacted by default in any printed output, see `WifiInfo`'s `repr()`).
+1. **Unauthenticated arbitrary file write** via `PUT_FILE` (CVE-2026-101053 ([VulDB #410915](https://vuldb.com/vuln/410915))), confirmed by writing into the camera's real `/tmp` directory. Deliberately not exposed by this library (see [What's deliberately not here](#whats-deliberately-not-here) above).
+2. **Unauthenticated arbitrary file read** via `LS`/`GET_FILE` (CVE-2026-101054 ([VulDB #410916](https://vuldb.com/vuln/410916))), no path restriction at all. This library's `download()` method demonstrates the primitive directly, e.g. `cam.download("/tmp/wpa_supplicant.conf")` reads the device's live WiFi configuration file.
+3. **Plaintext WiFi credential disclosure** via `GET_STATUS "wifi_info"` (CVE-2026-101055 ([VulDB #410917](https://vuldb.com/vuln/410917))). This library's `get_wifi_info()` demonstrates the primitive directly (with the password redacted by default in any printed output, see `WifiInfo`'s `repr()`).
 
 Thinkware was notified on 2026-06-21. The 30-day disclosure window closed on 2026-07-21 with only a non-technical acknowledgment of receipt and no fix confirmation. All three findings remain reproducible on the current production firmware. Related prior research on a different Thinkware model (F800 Pro) by **geo-chen** is referenced in the disclosure repo for context.
 
